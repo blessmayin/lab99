@@ -1,0 +1,578 @@
+    1  git commit -m "edit both test"
+    2  git push
+    3  cd ..
+    4  cd Lion
+    5  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+    6  couchbase:latest
+    7  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+    8  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+    9  docker exec -it cb-lab couchbase-cli bucket-list -c localhost -u Administrator -p password
+   10  docker inspect cb-lab | grep -i password
+   11  docker inspect cb-lab
+   12  docker logs cb-lab | tail -50
+   13  curl http://localhost:8080/pools
+   14  docker ps
+   15  cloudshell open-web-preview --port=8080
+   16  cloudshell get-web-preview-url --port 8080
+   17  curl -i http://localhost:8080/pools
+   18  docker exec -it cb-lab couchbase-cli bucket-list -c localhost -u Administrator -p password
+   19  history | tail -50
+   20  history | grep -i couchbase
+   21  docker exec -i cb-lab cbc create hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory -- collection hotel
+   22  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+   23  Administrator -P password --scope inventory --collection hotel
+   24  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel 
+   25  docker ps
+   26  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   27  docker exec -it cb-lab cbc cat hotel_10025 -U couchbase://localhost -u Administrator -P password --scope inventory --collection hotel
+   28  docker exec cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost -u Administrator -P password --scope inventory --collection hotel
+   29  docker logs --tail 50 cb-lab
+   30  docker exec cb-lab cbc cat hotel_tallaght_01 -U couchbase://127.0.0.1/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   31  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+   32  Administrator -P password --scope inventory --collection hotel
+   33  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   34  docker exec -i cb-lab cbc upsert hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey View Inn", "city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   35  Show help
+   36  blessmayin24@cloudshell:~$ docker exec -i cb-lab cbc upsert hotel_dublin_02 \ -V '{"type":
+   37  "hotel","name":"Liffey View Inn", "city":"Dublin","country":"Ireland","rating":4.4,"rooms_
+   38  available":12}' \ -U couchbase://localhost/travel-sample -u A
+   39  Show help
+   40  docker exec -i cb-lab cbc create hotel_dublin_02 --mode upsert -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   41  docker exec -it cb-lab cbc cat hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   42  docker exec cb-lab cbc --help
+   43  docker exec cb-lab cbq -u Administrator -p password -s 'SELECT * FROM `travel-sample`.inventory.hotel USE KEYS "hotel_tallaght_01";'
+   44  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+   45  docker rm -f cb-lab
+   46  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+   47  docker ps
+   48  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   49  docker exec -i cb-lab cbc upsert hotel_dublin_02 \ -V '{"type":"hotel","name":"Liffey ViewInn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' \-U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   50  docker exec -i cb-lab cbc create hotel_dublin_02 --mode upsert -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   51  docker exec -i cb-lab cbc create promo_dublin_flash \ -V '{"discount":"20%","valid_city":"Dublin"}' \ --expiry 60 \ -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory -- collection hotel
+   52  docker exec -i cb-lab cbc create promo_dublin_flash -V '{"discount":"20%","valid_city":"Dublin"}' --expiry 60 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   53  docker exec -it cb-lab cbc cat promo_dublin_flash \-U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   54  docker exec -it cb-lab cbc cat promo_dublin_flash -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   55  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   56  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory -- collection hotel
+   57  docker exec -it cb-lab cbc rm hotel_dublin_02 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+   58  docker exec -i cb-lab cbq -u Administrator -p password -s 'DELETE FROM `travel-sample`.inventory.hotel USE KEYS "hotel_dublin_02" RETURNING META().id AS deleted_id;'
+   59  docker exec -it cb-lab cbq -u Administrator -p password -s "SELECT name FROM \`travel-sample\`.inventory.hotel WHERE city = 'Dublin';"
+   60  docker rm -f cb-lab
+   61  tar xvf doc.tar
+   62  cd docker-bash dir
+   63  cd docker-bash 
+   64  ps -a
+   65  ls -la
+   66  cd dockerfile
+   67  cat dockerfile
+   68  docker build - bash
+   69  docker build - bash .
+   70  docker build - bash.
+   71  docker build - bash --help
+   72  docker build -t bash.
+   73  docker build -t bash .
+   74  docker build -t bash 
+   75  docker run -t bash 
+   76  cd ..
+   77  docker-your-bash
+   78  cd docker-your-bash
+   79  docker build -t bash 
+   80  docker build -t bash .
+   81  docker build -t urbash .
+   82  cat dockfile
+   83  docker build -t urbash .
+   84  cat dockerfile
+   85  nano dockerfile
+   86  docker build -t urbash .
+   87  cd dockerfile
+   88  docker build -t ur-bash .
+   89  ls -la
+   90  nano dockerfile
+   91  cd dockerfile
+   92  ls -la
+   93  docker build -t ur-bash .
+   94  nano dockerfile
+   95  docker build -t ur-bash .
+   96  nano dockerfile
+   97  docker build -t ur-bash .
+   98  docker images
+   99  cd ..
+  100  cd docker-py2test
+  101  ls -la
+  102  docker build -t main.py
+  103  docker build -t main.py .
+  104  docker run -t main.py
+  105  cd docker-py3test
+  106  cd ..
+  107  cd docker-py3test
+  108  ls -la
+  109  docker build -t main.py
+  110  docker build -t main.py .
+  111  docker run -t main.py
+  112  docker images 
+  113  docker ps -a
+  114  docker run -it ubuntu bash
+  115  cd ..
+  116  apt install ubuntu
+  117  docker bulid -bash
+  118  docker bulid -t bash .
+  119  sudo apt install ubuntu
+  120  docker run -it ubuntu bash
+  121  mkdir mock2
+  122  git init
+  123  git add mock2
+  124  git commit -m "mock2 first commit"
+  125  gh repo create REPO  --public --add readme 
+  126  gh auth login
+  127  git clone https://github.com/blessmayin/mock.git
+  128  echo "hello v1 " > hello.sh
+  129  git init
+  130  git add .
+  131  git add hello.sh
+  132  git commit -m "hello v1" 
+  133  git push origin main
+  134  git remote
+  135  git push origin main
+  136  git push -u origin main
+  137  cd mock
+  138  git clone https://github.com/blessmayin/mock.git
+  139  cd mock
+  140  echo "hello message" > hello.sh
+  141  git init
+  142  git add .
+  143  git commit -m "hello v1"
+  144  git push origin main
+  145  echo "hello message part two " > hello.sh
+  146  git add .
+  147  git commit -m "hello v2"
+  148  git push origin main
+  149  git oneline
+  150  git log oneline 
+  151  git hello.sh log oneline 
+  152  git log --oneline
+  153  git push origin v1 
+  154  git tag v2 73558c3
+  155  git push origin v2 
+  156  cd ..
+  157  mkdir tagtest
+  158  cd tagtest
+  159  git clone https://github.com/blessmayin/mock.git
+  160  cd mock
+  161  git tag
+  162  git fecth --tags
+  163  git fetch --tags
+  164  git tags
+  165  git tag
+  166  git push origin --tags
+  167  git branch tag-test
+  168  git switch tag-test
+  169  echo "hello form tag-test" >hello.sh
+  170  git add .
+  171  git commit -m" third commit "
+  172  git push origin tag-test
+  173  cd ..
+  174  cd mock
+  175  git branch
+  176  git switch main
+  177  git bracnh
+  178  git branch
+  179  git branch CR101
+  180  echo "this is cr101" > cr101.sh
+  181  git init
+  182  git add .
+  183  git commit -m "cr101 commit 1 "
+  184  git push origin main
+  185  git push origin CR101
+  186  git branch CR102
+  187  git add .
+  188  git commit -m "cr102 commit 1 "
+  189  git push origin CR102
+  190  echo "this is cr102" > cr102.sh
+  191  git add .
+  192  git commit -m " commit cr102"
+  193  git push origin CR102
+  194  git push origin-- delete CR101
+  195  git push origin --delete CR101
+  196  git push origin --delete CR102
+  197  git branch CR103
+  198  git add . 
+  199  git commit -m "cr103"
+  200  git push -u origin CR103
+  201  git checkout main 
+  202  git pull
+  203  git checkout -b CR103
+  204  echo "echo this is cr103" > cr103.sh
+  205  git add cr103.sh
+  206  git commit -m "cr103 commited"
+  207  git push -u origin CR103
+  208  gh pr create --base main --head CR103 --title "Add cr103" --body "cr102 script
+  209  gh pr create --base main --head CR103 --title "Add cr103" --body "cr102 script"
+  210  gh merge CR103 --merge
+  211  gh pr merge CR103 --merge
+  212  git checkout main
+  213  git pull
+  214  ls
+  215  OWNER=$(gh api user --jq .login)
+  216  gh api -X PUT repos/$OWNER/mock2/collaborators/USER
+  217  gh api -X PUT repos/$OWNER/mock2/collaborators/blessmayin
+  218  gh api -X PUT repos/$OWNER/mock/collaborators/blessmayin
+  219  gh api repos/$OWNER/mock/invitations
+  220  ag api repos/$OWNER/mock/collaborators
+  221  gh api repos/$OWNER/mock/collaborators
+  222  gh api -X DELETE repos/$OWNER/mock2/collaborators/blessmayin
+  223  gh api repos/$OWNER/mock2/invitations --jq '.[].id'
+  224  gh api -X DELETE repos/$OWNER/mock2/invitations/THE_ID
+  225  mkdir -p .githib/workflows
+  226  cat > .github/workflows/mock.yml <<'EOF'
+  227  name: mock
+  228  on:
+  229    push:
+  230      branches: [main, tag-test]
+  231  jobs:
+  232    mock-tests:
+  233      runs-on: ubuntu-latest
+  234      steps:
+  235        - uses: actions/checkout@v4
+  236        - run: bash hello.sh
+  237  EOF
+  238  mkdir -p .github/workflows
+  239  cat > .github/workflows/mock.yml <<'EOF'
+  240  name: mock
+  241  on:
+  242    push:
+  243      branches: [main, tag-test]
+  244  jobs:
+  245    mock-tests:
+  246      runs-on: ubuntu-latest
+  247      steps:
+  248        - uses: actions/checkout@v4
+  249        - run: bash hello.sh
+  250  EOF
+  251  mkdir -p .github/workflows
+  252  nano .github/workflows/mock.yml
+  253  git pull add .github
+  254  git pull 
+  255  git pull
+  256  git config pull.rebase false
+  257  git pull
+  258  git add .github
+  259  git commit -m "workflow"
+  260  git push
+  261  ls .github/workflows
+  262  gh run list
+  263  gh run view --log-failed
+  264  git branch --show-current
+  265  cat hello.sh
+  266  echo 'echo HELLO' > hello.sh
+  267  bash hello.sh      # should print HELLO
+  268  git add hello.sh
+  269  git commit -m "fix hello.sh"
+  270  git push
+  271  gh run list
+  272  git branch -a
+  273  cd ..
+  274  cd  ..
+  275  cd ..
+  276  mkdir mocklab
+  277  cd mocklab
+  278  git init
+  279  git branch
+  280  git branch -m main
+  281  git inti
+  282  git init
+  283  git add .
+  284  git commit - m" first commit"
+  285  git commit -m "first commit "
+  286  git add .
+  287  git commit -m "first commit "
+  288  git push origin main
+  289  cd ..
+  290  cd mockstudy
+  291  git remote add origin https://github.com/blessmayin/mockstudy.git
+  292  git branch -M main
+  293  git push -u origin main
+  294  git remote
+  295  git clone https://github.com/blessmayin/mockstudy.git
+  296  cd mockstudy
+  297  git clone https://github.com/blessmayin/mockstudy.git
+  298  cd mockstudy
+  299  nano index.html
+  300  cat index.html
+  301  ls
+  302  mkdir -p .github/workflows
+  303  cat > .github/workflows/cicd.yml <<'EOF'
+  304  name: cicd
+  305  on: push
+  306  permissions:
+  307    contents: read
+  308    pages: write
+  309    id-token: write
+  310  jobs:
+  311    ci-test:
+  312      runs-on: ubuntu-latest
+  313      steps:
+  314        - uses: actions/checkout@v4
+  315        - run: npx --yes htmlhint index.html
+  316    cd-deploy:
+  317      needs: ci-test
+  318      runs-on: ubuntu-latest
+  319      environment:
+  320        name: github-pages
+  321        url: ${{ steps.deployment.outputs.page_url }}
+  322      steps:
+  323        - uses: actions/checkout@v4
+  324        - uses: actions/configure-pages@v5
+  325        - uses: actions/upload-pages-artifact@v3
+  326          with:
+  327            path: .
+  328        - id: deployment
+  329          uses: actions/deploy-pages@v4
+  330  EOF
+  331  ls .github/workflows
+  332  git add -A
+  333  git commit -m "cicd v1"
+  334  git push
+  335  gh run list
+  336  nano .github/workflows/cicd.yml
+  337  nano .github/workflows/bash-ci.yml
+  338  git add -A
+  339  git commit -m "split workflows"
+  340  git push gh workflow list
+  341  git push 
+  342  gh workflow list
+  343  cat > hello.sh <<'EOF'
+  344  if [ $# == 1 ]
+  345  then
+  346          echo hi $1
+  347  else
+  348          echo need name as param
+  349  fi
+  350  EOF
+  351  git add hello.sh
+  352  git commit -m "bash file v1"
+  353  git push
+  354  gh run list
+  355  cat > hello.sh <<'EOF'
+  356  #!/bin/bash
+  357  if [ "$#" = 1 ]
+  358  then
+  359          echo "hi $1"
+  360  else
+  361          echo "need name as param"
+  362  fi
+  363  EOF
+  364  git commit -am "fix hello.sh"
+  365  git push
+  366  gh run list
+  367  sed -i 's/Hello from CD lab/Hello from CD lab v2/' index.html
+  368  git commit -am "html change"
+  369  git push
+  370  gh run list
+  371  sed -i 's/Hello from CD lab v2/Hello from CD lab v3/' index.html
+  372  sed -i 's/hi /hello /' hello.sh
+  373  git commit -am "edit both test"
+  374  git push
+  375  gh run list
+  376  gh run view 47675913322
+  377  cat -A .github/workflows/cicd.yml
+  378  python3 -c "import yaml; yaml.safe_load(open('.github/workflows/cicd.yml')); print('valid YAML')"
+  379  cat > .github/workflows/cicd.yml <<'EOF'
+  380  name: cicd
+  381  on:
+  382    push:
+  383      paths: ['**.html']
+  384  permissions:
+  385    contents: read
+  386    pages: write
+  387    id-token: write
+  388  jobs:
+  389    ci-test:
+  390      runs-on: ubuntu-latest
+  391      steps:
+  392        - uses: actions/checkout@v4
+  393        - run: npx --yes htmlhint index.html
+  394    cd-deploy:
+  395      needs: ci-test
+  396      runs-on: ubuntu-latest
+  397      environment:
+  398        name: github-pages
+  399        url: ${{ steps.deployment.outputs.page_url }}
+  400      steps:
+  401        - uses: actions/checkout@v4
+  402        - uses: actions/configure-pages@v5
+  403        - uses: actions/upload-pages-artifact@v3
+  404          with:
+  405            path: .
+  406        - id: deployment
+  407          uses: actions/deploy-pages@v4
+  408  EOF
+  409  python3 -c "import yaml; yaml.safe_load(open('.github/workflows/bash-ci.yml')); print('valid YAML')"
+  410  git add -A
+  411  git commit -m "fix workflow yaml"
+  412  git push
+  413  gh run list | head -3
+  414  nano index.html
+  415  git add -A
+  416  git commit -m "fix workflow yaml"
+  417  git push
+  418  gh run list
+  419  sed -i 's/hi /hello /' hello.sh
+  420  git commit -am "fix hello.sh"
+  421  git push
+  422  gh run list | head -3
+  423  sed -i 's/Hello from CD lab/Hello from CD lab v2/' index.html
+  424  git commit -am "html change"
+  425  git push
+  426  sed -i 's/Hello from CD lab v2/Hello from CD lab v3/' index.html
+  427  sed -i 's/hello /hi /' hello.sh
+  428  git commit -am "edit both test"
+  429  git push
+  430  gh run list
+  431  python3 -c "import yaml; yaml.safe_load(open('.github/workflows/bash-ci.yml')); print('valid YAML')"
+  432  cat -A .github/workflows/bash-ci.yml
+  433  cat hello.sh
+  434  cat > hello.sh <<'EOF'
+  435  #!/bin/bash
+  436  if [ "$#" = 1 ]
+  437  then
+  438          echo "hi $1"
+  439  else
+  440          echo "need name as param"
+  441  fi
+  442  EOF
+  443  git add -A
+  444  git commit -m "fix bash-ci"
+  445  git push
+  446  gh run list | head -4
+  447  gh run list
+  448  git add -A
+  449  git commit -m "fix bash-ci"
+  450  git push
+  451  gh run list | head -4
+  452  gh run list
+  453  cat -A .github/workflows/bash-ci.yml
+  454  sed -i '1d;$d' .github/workflows/bash-ci.yml
+  455  cat .github/workflows/bash-ci.yml
+  456  python3 -c "import yaml; yaml.safe_load(open('.github/workflows/bash-ci.yml')); print('valid YAML')"
+  457  sed -i 's/hi /hello /' hello.sh
+  458  git add -A
+  459  git commit -m "fix bash-ci"
+  460  git push
+  461  gh run list | head -4
+  462  gh run list | head -3
+  463  cat > hello.sh <<'EOF'
+  464  if [ $# == 1 ]
+  465  then
+  466          echo hi $1
+  467  else
+  468          echo need name as param
+  469  fi
+  470  EOF
+  471  git add -A
+  472  git commit -m "bash file v1"
+  473  git push
+  474  cat > hello.sh <<'EOF'
+  475  #!/bin/bash
+  476  if [ "$#" = 1 ]
+  477  then
+  478          echo "hi $1"
+  479  else
+  480          echo "need name as param"
+  481  fi
+  482  EOF
+  483  git add -A
+  484  git commit -m "fix hello.sh"
+  485  git push
+  486  gh repo create lab9 --public --clone
+  487  gh repo create lab99 --public --clone
+  488  gh issue create --title "lab99 title" --body "epic" --assignee @me --label EPIC
+  489  gh label create EPIC
+  490  gh issue create --title "do lab00" --body "epic" --label EPIC
+  491  gh issue create --title "create validate_date script " --body "script" --label enhancement --assignee @me
+  492  cd lab99
+  493  nano validate-data.sh
+  494  ./validate-data.sh Blessing 085123457
+  495  bash validate-data.sh
+  496  ls -l validate-data.sh
+  497  bash validate-data.sh Blessing 0862345
+  498  chmod +x validate-data.sh
+  499  ./validate-data.sh Blessing 0851234567
+  500  nano validate-data.sh
+  501  cat  validate-data.sh
+  502  nano validate-data.sh
+  503  chmod +x validate-data.sh
+  504  ./validate-data.sh Blessing 0851234567
+  505  ./validate-data.sh Bartholomew-Longname 0851234567
+  506  ./validate-data.sh Blessing 08512345678
+  507  ./validate-data.sh Blessing 0851234567
+  508  mkdir -p.github/workflows
+  509  mkdir -p .github/workflows
+  510  cat > .github/workflows/basictests.yml <<'EOF'
+name: basic tests
+on:
+  push:
+    branches: [main]
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: chmod +x validate-data.sh
+      - run: ./validate-data.sh Blessing 0851234567
+      - run: ./validate-data.sh Bartholomew-Longname 0851234567
+      - run: ./validate-data.sh Blessing 08512345678
+EOF
+
+  511  python3 -c "import yaml; yaml.safe_load(open('.github/workflows/basictests.yml')); print('valid YAML')"
+  512  git add -A
+  513  git commot -m "lab9 script and worflow "
+  514  git commit -m "lab9 script and worflo "
+  515  git push
+  516  git branch
+  517  git branch -m main
+  518  git branch
+  519  git add -A
+  520  git commit -m "lab9 script and worflo "
+  521  git push
+  522  gh run list
+  523  git remote -v
+  524  gh repo create
+  525  git push
+  526  git push -u origin main
+  527  gh run list
+  528  git checkout -b test
+  529  nano validate.data.sh
+  530  git commit -am "name limit 20"
+  531  git push -u origin test
+  532  gh run list | head -3
+  533  gh run list 
+  534  git commit -am "name list 20"
+  535  git add .
+  536  git commit  -am "limit 20"
+  537  git push
+  538  gh run list
+  539  .github/workflows/basictest.yml
+  540  nano .github/workflows/basictest.yml
+  541  git commit -am "run on test too"
+  542  git add .
+  543  git commit -am "run on test too"
+  544  git push
+  545  gh run list
+  546  gh run view --log-failed
+  547  git commit -am "run on test too"
+  548  git push
+  549  git pull
+  550  git commit -am "run on test too"
+  551  git push
+  552  git commit -am "run on test too"
+  553  git push 
+  554  gh run list 
+  555  gh run list | head -4
+  556  gh run view --log-failed
+  557  nano .github/workflows/basictest.yml
+  558  nano .github/workflows/basictests.yml
+  559  git add .
+  560  git commit -am "run on test too"
+  561  git push 
+  562  gh run list
+  563  history > history.txt
