@@ -13,3 +13,14 @@ jobs:
       - run: ./validate-data.sh Bartholomew-Longname 0851234567
       - run: ./validate-data.sh Blessing 08512345678
 EOF
+
+gh run view --log-failed
+  GNU nano 7.2              .github/workflows/basictest.yml                        
+      - run: ./validate-data.sh Blessing 0851234567
+      - run: ./validate-data.sh Bartholomew-Longname 0851234567
+      - run: ./validate-data.sh Blessing 08512345678
+EOF
+
+
+^G Help      ^O Write Out ^W Where Is  ^K Cut       ^T Execute   ^C Location
+^X Exit      ^R Read File ^\ Replace   ^U Paste     ^J Justify   ^/ Go To Line
