@@ -1,0 +1,13 @@
+name: basic tests
+on:
+  push:
+    branches: [main]
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: chmod +x validate-data.sh
+      - run: ./validate-data.sh Blessing 0851234567
+      - run: ./validate-data.sh Bartholomew-Longname 0851234567
+      - run: ./validate-data.sh Blessing 08512345678
